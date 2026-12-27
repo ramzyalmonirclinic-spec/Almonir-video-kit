@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;src:url(fonts/brand-500.otf);font-weight:500}
+@font-face{font-family:B;src:url(fonts/brand-600.otf);font-weight:600}
+@font-face{font-family:B;src:url(fonts/brand-700.otf);font-weight:700}
+@font-face{font-family:B;src:url(fonts/brand-900.otf);font-weight:900}
+@font-face{font-family:P;src:url(fonts/poppins-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:P;src:url(fonts/poppins-latin-500-normal.woff2);font-weight:500}
+:root{--g:#05964d;--p:#8e3e87;--ink:#3a3a40}
+body{margin:0;background:#888;font-family:B,sans-serif}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:40px;
+  background:radial-gradient(1200px 900px at 70% 20%,#ffffff 0%,#f3f2f4 55%,#e7e5ea 100%)}
+.bgblur{position:absolute;inset:0;
+  background:
+   radial-gradient(420px 420px at 12% 18%,rgba(142,62,135,.07),transparent 70%),
+   radial-gradient(520px 520px at 92% 78%,rgba(5,150,77,.07),transparent 70%),
+   linear-gradient(90deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.55) 8% 9%,rgba(255,255,255,0) 9% 100%),
+   linear-gradient(90deg,rgba(255,255,255,0) 0 86%,rgba(255,255,255,.5) 86% 87.2%,rgba(255,255,255,0) 87.2% 100%)}
+.wm{position:absolute;opacity:.07;filter:grayscale(1)}
+/* footer */
+.foot{position:absolute;left:0;right:0;bottom:0;height:120px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 46px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.92) 30%)}
+.foot .logo{height:70px}
+.foot .mid{text-align:center;color:var(--ink)}
+.foot .mid .k{font:700 24px/1 B;color:var(--p)}
+.foot .mid .n{font:600 38px/1.1 P;color:var(--ink);direction:ltr;letter-spacing:1px}
+.foot .mid .a{font:600 20px/1 B;color:#555;margin-top:2px}
+.foot .mid .a .pin{color:var(--g)}
+.foot .left{display:flex;flex-direction:column;align-items:flex-start;gap:6px;direction:rtl}
+.chip{font:700 19px/1 B;color:#444;display:flex;align-items:center;gap:8px}
+.chip b{font:600 19px/1 P;color:#fff;background:#3bb98a;border-radius:8px;padding:5px 9px 6px}
+.chip b.t{background:#e9a9c2;color:#4a2638}
+.site{font:600 20px/1 P;color:#555;direction:ltr}
+.small{font:600 15px/1 B;color:#888}
+/* shared type */
+.kash{letter-spacing:0}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:60px;color:#fff;font-weight:700}
+.ck{display:flex;align-items:flex-start;gap:14px;font:700 27px/1.35 B;color:var(--ink)}
+.ck i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;margin-top:3px;
+  box-shadow:0 0 0 5px rgba(5,150,77,.15)}
+.ck i:after{content:"";width:12px;height:7px;border-left:3.5px solid #fff;border-bottom:3.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+</style></head><body>
+
+<!-- 1 · Welcome -->
+<section class="post" id="p1">
+  <div class="bgblur"></div>
+  <img class="wm" src="logo.png" style="width:900px;left:90px;top:520px;opacity:.045">
+  <div style="position:absolute;top:58px;left:0;right:0;text-align:center">
+    <span class="pill" style="background:var(--g);font-size:30px;padding:8px 18px 14px 30px">
+      <span style="width:46px;height:46px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#8e3e87"><circle cx="12" cy="7" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6.3 6.5-6.3s6.5 2.7 6.5 6.3z"/><circle cx="5" cy="9" r="2.3" opacity=".75"/><circle cx="19" cy="9" r="2.3" opacity=".75"/></svg></span>
+      نرحب بانضمام</span>
+    <div style="font:900 92px/1.15 B;color:var(--p);margin-top:18px">د.بـلـقـيس بـشـيـر</div>
+    <div style="font:900 54px/1.1 B;color:var(--g);margin-top:2px">نـائب أول أشـعـة تـشـخـيـصـيـة</div>
+    <div style="font:700 29px/1.45 B;color:#555;margin-top:14px">متخصصة في <span style="color:var(--g)">السونار التفصيلي</span><br>ومتابعة نمو الجنين وصحة الحمل</div>
+  </div>
+  <!-- ring -->
+  <div style="position:absolute;left:50%;top:430px;width:560px;height:560px;transform:translateX(-50%)">
+    <svg width="560" height="560" viewBox="0 0 560 560" style="position:absolute;inset:0">
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05964d"/><stop offset="1" stop-color="#8e3e87"/></linearGradient></defs>
+      <circle cx="280" cy="280" r="262" fill="rgba(255,255,255,.75)"/>
+      <circle cx="280" cy="280" r="262" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="1300 400" transform="rotate(115 280 280)"/>
+    </svg>
+    <div style="position:absolute;left:18px;top:-80px;width:524px;height:622px;border-radius:0 0 262px 262px;overflow:hidden">
+      <img src="doc.png" style="position:absolute;width:820px;left:-148px;top:-10px">
+    </div>
+  </div>
+  <div style="position:absolute;top:960px;left:0;right:0;text-align:center">
+    <span class="pill" style="background:var(--p);font-size:34px;padding:8px 46px 16px">خدماتها تشمل</span>
+  </div>
+  <div style="position:absolute;top:1046px;left:70px;right:70px;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px">
+    <div class="ck"><i></i>السونار التفصيلي لمتابعة الحمل</div>
+    <div class="ck"><i></i>فحص دماغ الجنين وعموده الفقري</div>
+    <div class="ck"><i></i>فحص قلب الجنين وانتظام نبضاته</div>
+    <div class="ck"><i></i>تقييم الأعضاء الداخلية والملامح</div>
+    <div class="ck"><i></i>تقييم المشيمة والسائل الأمنيوسي</div>
+    <div class="ck"><i></i>تحديد موضع الحبل السُّري</div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- 2 · Portrait -->
+<section class="post" id="p2">
+  <div class="bgblur"></div>
+  <img class="wm" src="logo.png" style="width:760px;left:-40px;top:330px;opacity:.06">
+  <img src="logo.png" style="position:absolute;top:56px;left:60px;width:230px">
+  <img src="doc.png" style="position:absolute;width:960px;left:200px;top:120px;filter:drop-shadow(0 30px 40px rgba(60,30,60,.12))">
+  <div style="position:absolute;left:20px;top:870px;width:500px;height:300px;border-radius:180px;
+     background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.92),rgba(255,255,255,.7));
+     box-shadow:0 20px 60px rgba(142,62,135,.18),inset 0 0 0 2px rgba(255,255,255,.9);display:flex;flex-direction:column;justify-content:center;align-items:center">
+    <div style="font:900 64px/1.15 B;color:var(--p)">د.بـلـقـيس بـشـيـر</div>
+    <div style="font:900 38px/1.2 B;color:var(--g);margin-top:4px;white-space:nowrap">نـائب أول أشـعـة تـشـخـيـصـيـة</div>
+  </div>
+  <div class="foot"></div>
+</section>
+
+<!-- 3 · Services -->
+<section class="post" id="p3">
+  <div class="bgblur"></div>
+  <img class="wm" src="logo.png" style="width:900px;left:90px;top:640px;opacity:.04">
+  <img src="logo.png" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);width:250px">
+  <div style="position:absolute;top:190px;left:40px;right:40px;text-align:center">
+    <div style="font:900 52px/1.35 B;color:var(--ink)">دقة في التشخيص <span style="color:var(--g)">واطمئنان</span> في كل مرحلة من الحمل</div>
+    <div style="font:700 32px/1.4 B;color:#666;margin-top:12px">مجمع المنير كلينك الطبي بالشرائع يرحب بانضمام</div>
+    <div style="font:900 78px/1.2 B;color:var(--p);margin-top:6px">د.بـلـقـيس بـشـيـر<br><span style="font-size:46px;color:var(--g)">نـائب أول أشـعـة تـشـخـيـصـيـة</span></div>
+  </div>
+  <div style="position:absolute;top:560px;left:0;right:0;text-align:center">
+    <span class="pill" style="background:var(--p);font-size:34px;padding:8px 46px 16px">ماذا يشمل السونار التفصيلي؟</span>
+  </div>
+  <div style="position:absolute;top:650px;left:60px;right:60px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px">
+    <!-- cards -->
+    <div class="card" data-n="١" data-t="الدماغ والعمود الفقري"></div>
+    <div class="card" data-n="٢" data-t="القلب وحجراته الأربع والأوعية الرئيسية"></div>
+    <div class="card" data-n="٣" data-t="المعدة والكليتان والمثانة"></div>
+    <div class="card" data-n="٤" data-t="الأطراف وتفاصيل الوجه والشفتان"></div>
+    <div class="card" data-n="٥" data-t="موضع المشيمة وكمية السائل الأمنيوسي"></div>
+    <div class="card" data-n="٦" data-t="موضع الحبل السُّري"></div>
+  </div>
+  <div style="position:absolute;top:1135px;left:0;right:0;text-align:center;font:700 30px/1.3 B;color:var(--g)">
+    احجزي موعدكِ للاطمئنان عليكِ وعلى جنينكِ</div>
+  <div class="foot"></div>
+</section>
+
+<template id="foot">
+  <img class="logo" src="logo.png">
+  <div class="mid"><div class="k">للحجز والاستفسار</div><div class="n">920 017 154</div><div class="a"><span class="pin">●</span> مكة – الشرائع – شارع الفردوس</div></div>
+  <div class="left">
+    <div class="chip">خصم خاص · تكافل الراجحي</div>
+    <div class="chip"><b>tabby</b><b class="t">تمارا</b><span class="small">تطبق الشروط والأحكام</span></div>
+    <div class="site">almonirclinc.com</div>
+  </div>
+</template>
+<style>
+.card{background:rgba(255,255,255,.85);border-radius:28px;padding:26px 22px 24px;box-shadow:0 12px 34px rgba(80,40,80,.09);
+  border:2px solid rgba(5,150,77,.12);min-height:170px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.card .n{width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;font:900 36px/58px B;box-shadow:0 0 0 7px rgba(5,150,77,.14)}
+.card .t{font:700 28px/1.35 B;color:var(--ink)}
+</style>
+<script>
+document.querySelectorAll('.foot').forEach(f=>f.appendChild(document.getElementById('foot').content.cloneNode(true)));
+document.querySelectorAll('.card').forEach(c=>{c.innerHTML=`<div class="n">${c.dataset.n}</div><div class="t">${c.dataset.t}</div>`});
+</script>
+</body></html>

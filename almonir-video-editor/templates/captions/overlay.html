@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:BrandFont;src:url(fonts/brand-600.otf);font-weight:600}
+@font-face{font-family:BrandFont;src:url(fonts/brand-700.otf);font-weight:700}
+@font-face{font-family:BrandFont;src:url(fonts/brand-900.otf);font-weight:900}
+@font-face{font-family:Pop;src:url(fonts/poppins-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:Pop;src:url(fonts/poppins-latin-600-normal.woff2);font-weight:600}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:absolute;inset:0}
+#grad{position:absolute;left:0;top:0;width:1080px;height:700px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 100%)}
+body.nologo #grad{height:600px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.62) 14%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 100%)}
+#logo{position:absolute;left:50%;top:52px;width:290px;transform:translateX(-50%)}
+body.nologo #logo{display:none}
+body.nologo #grad{top:125px}
+#en{position:absolute;left:70px;right:70px;top:196px;text-align:center;direction:ltr;
+  font:500 33px/1.25 Pop,sans-serif;color:#6e2f69;letter-spacing:.3px;white-space:nowrap}
+#en .car{display:inline-block;width:3px;height:34px;background:#8e3e87;margin-left:4px;vertical-align:-6px}
+.cue{position:absolute;left:60px;right:60px;top:258px;direction:rtl;text-align:center;
+  font:900 78px/1.36 BrandFont,sans-serif;color:#1d1d1f;text-wrap:balance}
+.w{display:inline-block;margin:0 .13em;position:relative;
+  text-shadow:0 0 22px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9)}
+.w.hl{color:#05964d}
+.w.hl i{position:absolute;right:-.06em;left:-.06em;bottom:.16em;height:.26em;border-radius:.13em;
+  background:rgba(5,150,77,.16);transform-origin:100% 50%;z-index:-1}
+.badge{display:inline-flex;align-items:center;justify-content:center;vertical-align:.05em;margin:0 .1em 0 .25em;position:relative}
+.badge.num{width:104px;height:104px}
+.badge.num svg{position:absolute;inset:0}
+.badge.num b{font:900 64px/1 BrandFont;color:#fff;position:relative;top:4px}
+.badge.txt{background:#05964d;color:#fff;border-radius:60px;padding:6px 34px 14px;font-size:66px}
+.pill{display:inline-block;color:#fff;border-radius:70px;padding:10px 46px 22px;margin:8px 10px;font-weight:700;font-size:74px;
+  box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.pill.g{background:#05964d}.pill.p{background:#8e3e87;font-weight:600;font-size:56px;padding:8px 40px 18px}
+#check{position:absolute;left:0;right:0;top:540px;display:flex;justify-content:center;gap:12px;direction:rtl}
+.ck{display:flex;align-items:center;gap:8px;padding:6px 18px 10px;border-radius:40px;
+  font:700 31px/1 BrandFont;color:#5b5b60;background:rgba(255,255,255,.78);border:2px solid rgba(142,62,135,.25)}
+.ck span.box{width:24px;height:24px;border-radius:50%;border:2.5px solid #b9a8b8;display:inline-flex;align-items:center;justify-content:center;font:700 16px/1 Pop;color:#fff;position:relative;top:2px}
+.ck.on{background:#05964d;color:#fff;border-color:#05964d}
+.ck.on span.box{border-color:#fff;background:#fff;color:#05964d}
+</style></head>
+<body><div id="stage">
+<div id="grad"></div>
+<img id="logo" src="logo.png">
+<div id="en"></div>
+<div id="cues"></div>
+<div id="check"></div>
+</div>
+<script src="cues.js"></script>
+<script>
+window.COMP={width:1080,height:1920,fps:30,duration:window.DURATION||60};
+if(window.SHOW_LOGO===false)document.body.classList.add('nologo');
+const E=(x)=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3.2)};        // ease-out ≈ (.22,1,.36,1)
+const EI=(x)=>{x=Math.min(1,Math.max(0,x));return x*x*x};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const root=document.getElementById('cues');
+const cueEls=CUES.map((c,ci)=>{
+  const d=document.createElement('div');d.className='cue';const parts=[];
+  if(c.badge){
+    const b=document.createElement('span');
+    if(c.badge.length===1){b.className='badge num';
+      b.innerHTML='<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="48" fill="#05964d"/><circle class="ring" cx="52" cy="52" r="48" fill="none" stroke="#8e3e87" stroke-width="5" stroke-linecap="round" transform="rotate(-90 52 52)" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg><b>'+c.badge+'</b>';}
+    else{b.className='badge txt';b.textContent=c.badge;}
+    d.appendChild(b);parts.push({el:b,kind:'badge'});
+  }
+  if(c.pills){c.pills.forEach((p,k)=>{const s=document.createElement('span');s.className='pill '+(k?'p':'g');s.textContent=p;d.appendChild(s);
+      if(k===0)d.appendChild(document.createElement('br'));parts.push({el:s,kind:'pill'});});}
+  if(c.ar){c.ar.split(' ').forEach(w=>{const s=document.createElement('span');const hl=w.startsWith('*');
+      s.className='w'+(hl?' hl':'');s.innerHTML=(hl?'<i></i>':'')+w.replace(/\*/g,'');d.appendChild(s);d.appendChild(document.createTextNode(' '));
+      parts.push({el:s,kind:hl?'hl':'w'});});}
+  if(c.pillsEnd){c.pillsEnd.forEach(p=>{const s=document.createElement('span');s.className='pill g';s.textContent=p;d.appendChild(s);parts.push({el:s,kind:'pill'});});}
+  root.appendChild(d);
+  c.words=c.en.split(' ');
+  return {d,parts};
+});
+const chk=document.getElementById('check');
+const ckEls=CHECK.map(l=>{const e=document.createElement('div');e.className='ck';e.innerHTML='<span class="box">✓</span>'+l;chk.appendChild(e);return e});
+const en=document.getElementById('en'),grad=document.getElementById('grad'),logo=document.getElementById('logo');
+
+window.seek=(t)=>{
+  // global layers
+  const gIn=E(t/0.6), gOut=1-E((t-END)/0.5);
+  const g=Math.min(gIn,gOut);
+  grad.style.opacity=g; logo.style.opacity=g; logo.style.transform=`translateX(-50%) translateY(${(1-gIn)*-20}px)`;
+  // cues
+  let enHTML='';
+  CUES.forEach((c,ci)=>{
+    const {d,parts}=cueEls[ci];
+    const outDur=0.22, active=t>=c.s-0.02 && t<c.e+0.02;
+    if(!active){d.style.display='none';return}
+    d.style.display='block';
+    const out=cl((t-(c.e-outDur))/outDur);
+    const oo=1-EI(out);
+    let k=0;
+    parts.forEach((p,i)=>{
+      const st=c.s+0.07*i, x=E((t-st)/0.42);
+      const el=p.el;
+      if(p.kind==='pill'){
+        const xx=E((t-(c.s+0.18*i))/0.5);
+        el.style.clipPath=`inset(0 0 0 ${(1-xx)*100}%)`;           // wipe from the reading side (right)
+        el.style.opacity=oo; el.style.transform=`translateY(${out*-16}px)`;
+      }else if(p.kind==='badge'){
+        const xx=E((t-c.s)/0.45);
+        el.style.opacity=xx*oo; el.style.transform=`scale(${0.55+0.45*xx}) translateY(${out*-16}px)`;
+        const r=el.querySelector('.ring'); if(r) r.style.strokeDashoffset=301.6*(1-E((t-c.s-0.1)/0.8));
+      }else{
+        el.style.opacity=x*oo;
+        el.style.filter=`blur(${(1-x)*9+out*6}px)`;
+        el.style.transform=`translateY(${(1-x)*26-out*18}px)`;
+        if(p.kind==='hl'){const m=E((t-st-0.25)/0.45);el.firstChild.style.transform=`scaleX(${m})`;}
+      }
+    });
+    // English typewriter (driven by speech span)
+    const n=c.words.length, span=Math.max(0.6,(c.e-c.s)-0.35);
+    const shown=Math.min(n,Math.floor((t-c.s)/span*n)+1);
+    const blink=(Math.floor(t*2.2)%2===0)||shown<n;
+    enHTML=`<span style="opacity:${oo}">${c.words.slice(0,shown).join(' ')}<span class="car" style="opacity:${blink?1:0}"></span></span>`;
+  });
+  en.innerHTML=enHTML;
+  // checklist
+  const [a,b]=CHECK_RANGE;
+  const ci=cl((t-a)/0.5)*(1-cl((t-b)/0.4));
+  chk.style.opacity=ci; chk.style.transform=`translateY(${(1-E((t-a)/0.5))*20}px)`;
+  ckEls.forEach((e,i)=>{
+    const cue=CUES.find(c=>c.item===i); const on=t>=cue.s+0.15;
+    e.classList.toggle('on',on);
+    const pop=on?E((t-cue.s-0.15)/0.35):1;
+    e.style.transform=`scale(${on?1+0.12*(1-pop)*Math.sin(pop*Math.PI):1})`;
+  });
+};
+window.ready=(async()=>{await Promise.all([document.fonts.load('900 78px BrandFont','عربي'),document.fonts.load('700 40px BrandFont','عربي'),document.fonts.load('600 40px BrandFont','عربي'),document.fonts.load('500 33px Pop','Abc')]);
+  await new Promise(r=>{if(logo.complete)r();else logo.onload=r});})();
+</script></body></html>
